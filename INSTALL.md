@@ -238,10 +238,10 @@ Every `rg` takes an explicit path; read every hit (many are legitimate). Then ch
 
 ## ~/.claude/CLAUDE.md
 
-sha256: `4dc9dc7dfd6bec6cc4a0be758c9e66f486a26390f998e1c61ae884ae3b5b501b`
+sha256: `bd29689cda98eeae27ba0f297c1ca44c3a6908715e36fb3882b2e59d05e0d333`
 
 ````text
-# Skill rules (hokita/claude-skills)
+# Skill rules (hokita/skills)
 
 ## Documents and pages
 

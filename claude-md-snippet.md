@@ -1,4 +1,4 @@
-# Skill rules (hokita/claude-skills)
+# Skill rules (hokita/skills)
 
 ## Documents and pages
 

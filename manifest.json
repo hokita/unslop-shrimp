@@ -1,5 +1,5 @@
 {
-  "repo": "hokita/claude-skills",
+  "repo": "hokita/skills",
   "files": [
     { "source": "skills/documentation-principles/SKILL.md",
       "install": "~/.claude/skills/documentation-principles/SKILL.md",
@@ -16,6 +16,6 @@
     { "source": "claude-md-snippet.md",
       "install": "~/.claude/CLAUDE.md",
       "mode": "section",
-      "sha256": "4dc9dc7dfd6bec6cc4a0be758c9e66f486a26390f998e1c61ae884ae3b5b501b" }
+      "sha256": "bd29689cda98eeae27ba0f297c1ca44c3a6908715e36fb3882b2e59d05e0d333" }
   ]
 }

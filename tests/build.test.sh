@@ -26,7 +26,7 @@ expected_sources = [
     "skills/unslop-ui/SKILL.md",
     "claude-md-snippet.md",
 ]
-assert manifest["repo"] == "hokita/claude-skills", manifest["repo"]
+assert manifest["repo"] == "hokita/skills", manifest["repo"]
 assert [f["source"] for f in manifest["files"]] == expected_sources, manifest["files"]
 
 bundle = (root / "INSTALL.md").read_text()
