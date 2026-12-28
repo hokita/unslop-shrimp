@@ -9,7 +9,7 @@ fail() { echo "FAIL: $1"; exit 1; }
 SKILLS="$FAKE_HOME/.claude/skills"
 
 HOME="$FAKE_HOME" sh "$REPO/link.sh" >/dev/null
-for name in documentation-principles unslop-code unslop-ui; do
+for name in unslop-code unslop-docs unslop-ui; do
   [ -L "$SKILLS/$name" ] || fail "$name is not a symlink"
   [ "$(readlink "$SKILLS/$name")" = "$REPO/skills/$name" ] || fail "$name points elsewhere"
 done

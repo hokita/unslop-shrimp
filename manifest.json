@@ -1,14 +1,14 @@
 {
   "repo": "hokita/unslop-shrimp",
   "files": [
-    { "source": "skills/documentation-principles/SKILL.md",
-      "install": "~/.claude/skills/documentation-principles/SKILL.md",
-      "mode": "file",
-      "sha256": "a71197961a5da7fe49032919fc1732c54bb13d326f946b8e61607d0d2ca6b4fb" },
     { "source": "skills/unslop-code/SKILL.md",
       "install": "~/.claude/skills/unslop-code/SKILL.md",
       "mode": "file",
       "sha256": "96ca90aa54f7d62f35b438a15ce743137c4c579b4f48e50a609c029c0fa1829c" },
+    { "source": "skills/unslop-docs/SKILL.md",
+      "install": "~/.claude/skills/unslop-docs/SKILL.md",
+      "mode": "file",
+      "sha256": "72c6c7d876d849c43e3489b378423351e1558d9675a433bd968439be32422cc6" },
     { "source": "skills/unslop-ui/SKILL.md",
       "install": "~/.claude/skills/unslop-ui/SKILL.md",
       "mode": "file",
@@ -16,6 +16,6 @@
     { "source": "claude-md-snippet.md",
       "install": "~/.claude/CLAUDE.md",
       "mode": "section",
-      "sha256": "d9fa3656919638609489787deba84dac351aa08baba8d70dfafc135b983c6841" }
+      "sha256": "5e37bb927f62197c08f46f00ef16d098975bcd955c9affd290b50c9b14966719" }
   ]
 }

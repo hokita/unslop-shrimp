@@ -3,9 +3,9 @@
 ## Documents and pages
 
 No slop documents. Before writing any document or HTML page a person will read (artifact pages, plans,
-reports, RCAs, PR descriptions, READMEs, worker result files), invoke the `documentation-principles`
-skill and follow it, without being asked. Put the same requirement in every worker prompt that asks for
-a document or page.
+reports, RCAs, PR descriptions, READMEs, worker result files), invoke the `unslop-docs` skill and
+follow it, without being asked. Put the same requirement in every worker prompt that asks for a document
+or page.
 
 ## Code
 

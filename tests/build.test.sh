@@ -21,8 +21,8 @@ import hashlib, json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 manifest = json.loads((root / "manifest.json").read_text())
 expected_sources = [
-    "skills/documentation-principles/SKILL.md",
     "skills/unslop-code/SKILL.md",
+    "skills/unslop-docs/SKILL.md",
     "skills/unslop-ui/SKILL.md",
     "claude-md-snippet.md",
 ]

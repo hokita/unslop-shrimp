@@ -4,7 +4,7 @@ set -eu
 ROOT="$(CDPATH= cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-SKILLS="documentation-principles unslop-code unslop-ui"
+SKILLS="unslop-code unslop-docs unslop-ui"
 SNIPPET="claude-md-snippet.md"
 
 sha256_of() {

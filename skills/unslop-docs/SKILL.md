@@ -1,9 +1,9 @@
 ---
-name: documentation-principles
+name: unslop-docs
 description: Use before writing or rewriting any document or page a person will read - HTML artifact pages, status pages, plans, design docs, reports, RCAs, PR descriptions, READMEs, worker result files - and when briefing a worker to write one. Sets how the content is chosen and ordered; design/format skills still apply on top.
 ---
 
-# Documentation Principles
+# Unslop Docs
 
 The reader's time is the budget. Every sentence must earn its place by telling them something they need and don't already know.
 

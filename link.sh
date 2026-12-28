@@ -28,7 +28,7 @@ link_skill() {
 
 mkdir -p "$SKILLS_DIR"
 status=0
-for name in documentation-principles unslop-code unslop-ui; do
+for name in unslop-code unslop-docs unslop-ui; do
   link_skill "$name" || status=1
 done
 exit "$status"
