@@ -1,0 +1,21 @@
+{
+  "repo": "hokita/claude-skills",
+  "files": [
+    { "source": "skills/documentation-principles/SKILL.md",
+      "install": "~/.claude/skills/documentation-principles/SKILL.md",
+      "mode": "file",
+      "sha256": "a71197961a5da7fe49032919fc1732c54bb13d326f946b8e61607d0d2ca6b4fb" },
+    { "source": "skills/unslop-code/SKILL.md",
+      "install": "~/.claude/skills/unslop-code/SKILL.md",
+      "mode": "file",
+      "sha256": "96ca90aa54f7d62f35b438a15ce743137c4c579b4f48e50a609c029c0fa1829c" },
+    { "source": "skills/unslop-ui/SKILL.md",
+      "install": "~/.claude/skills/unslop-ui/SKILL.md",
+      "mode": "file",
+      "sha256": "33607abed7b95e746de3622c2fd51b745e2c2e04e162143f48c2c46a2fef2b0b" },
+    { "source": "claude-md-snippet.md",
+      "install": "~/.claude/CLAUDE.md",
+      "mode": "section",
+      "sha256": "4dc9dc7dfd6bec6cc4a0be758c9e66f486a26390f998e1c61ae884ae3b5b501b" }
+  ]
+}
