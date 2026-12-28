@@ -25,7 +25,7 @@ entries() {
 write_manifest() {
   count="$(entries | wc -l | tr -d ' ')"
   index=0
-  printf '{\n  "repo": "hokita/skills",\n  "files": [\n'
+  printf '{\n  "repo": "hokita/unslop-shrimp",\n  "files": [\n'
   entries | while read -r source install mode; do
     index=$((index + 1))
     separator=","

@@ -1,4 +1,4 @@
-# Skill rules (hokita/skills)
+# Skill rules (hokita/unslop-shrimp)
 
 ## Documents and pages
 
