@@ -54,8 +54,9 @@ Steps:
 5. For the entry with "mode": "section" (HOME/.claude/CLAUDE.md): if the file has no line exactly
    "# Skill rules (hokita/claude-skills)", show me the snippet and ask, then append it at the end after one blank
    line (create the file if it is missing). If that line exists, the section runs from it to the line before the
-   next line starting with "# ", or to the end of the file. Show me a diff of that section against the snippet and
-   ask before replacing only that section. Never change anything else in the file.
+   next line starting with "# ", or to the end of the file. Compare it with the snippet, ignoring blank lines at the
+   end of either. If they match, leave the file alone. If not, show me the diff and ask before replacing only that
+   section, keeping one blank line before the next heading. Never change anything else in the file.
 6. Check: list HOME/.claude/skills/*/SKILL.md. For each installed file show its "name:" line and its SHA-256 next
    to the manifest's. Tell me what was created, updated, left alone or skipped. Then tell me to run /reload-skills
    (or start a new session) and check that documentation-principles, unslop-code and unslop-ui each appear once.
