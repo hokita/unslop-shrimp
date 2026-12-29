@@ -47,6 +47,12 @@ if grep -qF "/reload-skills" "$PROMPT"; then
   fail "prompt suggests /reload-skills, which does not reload CLAUDE.md"
 fi
 
+grep -qF "can serve the old copy for up to 12 hours" "$REPO/README.md" ||
+  fail "README does not say how long jsDelivr can stay stale when the purge-cdn job fails"
+if grep -qF "after a push at most" "$REPO/README.md"; then
+  fail "README still promises jsDelivr is stale for ten minutes at most"
+fi
+
 UNINSTALL="$WORK/uninstall.txt"
 awk '/^## Uninstall/ { inside = 1; next } inside && /^## / { exit } inside { print }' "$REPO/README.md" > "$UNINSTALL"
 grep -qF "If that end line is missing" "$UNINSTALL" || fail "uninstall lacks the range for a section without the end line"

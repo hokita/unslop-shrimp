@@ -30,13 +30,19 @@ cat > "$STUB/bin/curl" <<'STUBEOF'
 #!/bin/sh
 out=/dev/stdout
 url=""
+max_time=""
 while [ $# -gt 0 ]; do
   case "$1" in
     -o) out="$2"; shift 2 ;;
+    --max-time) max_time="$2"; shift 2 ;;
     -*) shift ;;
     *) url="$1"; shift ;;
   esac
 done
+if [ "$max_time" != 30 ]; then
+  echo "curl without --max-time 30: $url" >> "$STUB/log"
+  exit 2
+fi
 echo "$url" >> "$STUB/log"
 case "$url" in
   "$STUB_PURGE"/*)
