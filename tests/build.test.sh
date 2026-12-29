@@ -14,6 +14,10 @@ sh "$WORK/scripts/build.sh"
 [ -f "$WORK/manifest.json" ] || fail "manifest.json not written"
 [ -f "$WORK/INSTALL.md" ] || fail "INSTALL.md not written"
 grep -qF "INSTALL.md?plain=1" "$WORK/INSTALL.md" || fail "INSTALL.md does not point to its source view"
+for built in manifest.json INSTALL.md; do
+  mode="$(ls -l "$WORK/$built" | cut -c 1-10)"
+  [ "$mode" = "-rw-r--r--" ] || fail "$built has mode $mode, not -rw-r--r--"
+done
 
 python3 -I - "$WORK" <<'PY' || fail "manifest or bundle does not match the sources"
 import hashlib, json, pathlib, sys

@@ -20,6 +20,7 @@ jobs:
           sh tests/check-built.test.sh
           sh tests/purge.test.sh
           sh tests/readme.test.sh
+          sh tests/workflow.test.sh
       - name: Fail if manifest.json or INSTALL.md is stale or untracked
         run: sh scripts/check-built.sh
 
@@ -27,6 +28,7 @@ jobs:
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     concurrency:
       group: purge-cdn
       cancel-in-progress: true
