@@ -7,13 +7,7 @@ cd "$ROOT"
 SKILLS="unslop-code unslop-docs unslop-ui"
 SNIPPET="claude-md-snippet.md"
 
-sha256_of() {
-  if command -v sha256sum >/dev/null 2>&1; then
-    sha256sum "$1" | cut -d ' ' -f 1
-  else
-    shasum -a 256 "$1" | cut -d ' ' -f 1
-  fi
-}
+. "$ROOT/scripts/sha256.sh"
 
 entries() {
   for name in $SKILLS; do
@@ -30,8 +24,9 @@ write_manifest() {
     index=$((index + 1))
     separator=","
     [ "$index" -eq "$count" ] && separator=""
+    digest="$(sha256_of "$source")"
     printf '    { "source": "%s",\n      "install": "%s",\n      "mode": "%s",\n      "sha256": "%s" }%s\n' \
-      "$source" "$install" "$mode" "$(sha256_of "$source")" "$separator"
+      "$source" "$install" "$mode" "$digest" "$separator"
   done
   printf '  ]\n}\n'
 }
@@ -48,12 +43,18 @@ and the exact file content between the four-backtick fences (the content starts 
 opening fence and ends with the line before the closing fence, including its final newline).
 HEAD
   entries | while read -r source install mode; do
-    printf '\n## %s\n\nsha256: `%s`\n\n````text\n' "$install" "$(sha256_of "$source")"
+    digest="$(sha256_of "$source")"
+    printf '\n## %s\n\nsha256: `%s`\n\n````text\n' "$install" "$digest"
     cat "$source"
     printf '````\n'
   done
 }
 
-write_manifest > manifest.json
-write_bundle > INSTALL.md
+manifest_tmp="$(mktemp "$ROOT/manifest.json.XXXXXX")"
+bundle_tmp="$(mktemp "$ROOT/INSTALL.md.XXXXXX")"
+trap 'rm -f "$manifest_tmp" "$bundle_tmp"' EXIT
+write_manifest > "$manifest_tmp"
+write_bundle > "$bundle_tmp"
+mv "$manifest_tmp" manifest.json
+mv "$bundle_tmp" INSTALL.md
 echo "wrote manifest.json and INSTALL.md"

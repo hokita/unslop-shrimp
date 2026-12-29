@@ -8,7 +8,6 @@ trap 'rm -rf "$WORK"' EXIT
 fail() { echo "FAIL: $1"; exit 1; }
 
 cp -R "$REPO/skills" "$REPO/scripts" "$REPO/claude-md-snippet.md" "$WORK/"
-rm -f "$WORK/manifest.json" "$WORK/INSTALL.md"
 
 sh "$WORK/scripts/build.sh"
 
@@ -51,5 +50,17 @@ cp "$WORK/INSTALL.md" "$WORK/INSTALL.first"
 sh "$WORK/scripts/build.sh"
 cmp -s "$WORK/manifest.json" "$WORK/manifest.first" || fail "build.sh is not repeatable (manifest.json)"
 cmp -s "$WORK/INSTALL.md" "$WORK/INSTALL.first" || fail "build.sh is not repeatable (INSTALL.md)"
+
+NO_HASH="$WORK/no-hash"
+mkdir -p "$NO_HASH/bin" "$NO_HASH/tree"
+cp -R "$REPO/skills" "$REPO/scripts" "$REPO/claude-md-snippet.md" "$NO_HASH/tree/"
+echo sentinel > "$NO_HASH/tree/manifest.json"
+for tool in sh dirname cut wc tr cat printf mktemp mv rm grep; do
+  ln -s "$(command -v "$tool")" "$NO_HASH/bin/$tool"
+done
+if PATH="$NO_HASH/bin" sh "$NO_HASH/tree/scripts/build.sh" >/dev/null 2>&1; then
+  fail "build.sh succeeded without a hash tool"
+fi
+[ "$(cat "$NO_HASH/tree/manifest.json")" = "sentinel" ] || fail "build.sh overwrote manifest.json on failure"
 
 echo "PASS build.test.sh"
