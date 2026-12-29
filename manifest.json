@@ -4,7 +4,7 @@
     { "source": "skills/unslop-code/SKILL.md",
       "install": "~/.claude/skills/unslop-code/SKILL.md",
       "mode": "file",
-      "sha256": "96ca90aa54f7d62f35b438a15ce743137c4c579b4f48e50a609c029c0fa1829c" },
+      "sha256": "faeb0fc59b988a40178fa3784e588feb36b9358c902c3391dfe6711a8286e48c" },
     { "source": "skills/unslop-docs/SKILL.md",
       "install": "~/.claude/skills/unslop-docs/SKILL.md",
       "mode": "file",

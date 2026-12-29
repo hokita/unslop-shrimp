@@ -7,6 +7,8 @@ description: Use when writing, changing, refactoring or reviewing code in any pr
 
 Code is read far more often than it is written. Every line must state its intent by itself, and nothing that does no work may stay tracked.
 
+**Scope:** the rules apply to the lines a task adds or changes. A cleanup or audit task applies them to the whole repo.
+
 ## Rules
 
 | # | Rule | Instead |
@@ -49,29 +51,21 @@ Code is read far more often than it is written. Every line must state its intent
 
 ## Pre-finish self-check (mechanical, run it)
 
-Every `rg` takes an explicit path (`.`): without one it reads stdin and hangs in a non-interactive shell. Adjust globs to the project; report each hit as fixed or as a reported exception.
+`files` lists what the check reads. For a cleanup or audit task it is every tracked file: `files() { git ls-files; }`. For any other task it is the files the task added or changed, against `BASE`, the commit the task started from:
 
 ```bash
-rg -n --hidden -g '!node_modules' -g '!dist' -g '!*.lock' -g '!pnpm-lock.yaml' '(^|\s)//|/\*|^\s*\*(\s|/|$)|<!--' -t ts -t js -t html -t css .
-rg -n -g '!node_modules' '#' -t sh -t yaml -t py .
-rg -n -g '!node_modules' -g '!*.md' 'as unknown|as any|@ts-(ignore|expect-error|nocheck)|biome-ignore|eslint-disable|nolint|noqa' .
-rg -n -uu -g 'biome.json*' -g '.eslintrc*' -g 'eslint.config.*' -g '!node_modules' '"off"|overrides' .
-rg -n -g '!node_modules' 'console\.(log|debug|info|warn|error)|\bprint\(' .
-rg -n -g '*test*' -g '*spec*' -g '!node_modules' "\\[['\"][A-Za-z_][A-Za-z0-9_]*['\"]\\]" .
-git ls-files | rg '\.(pyc|log|map)$|__pycache__|^dist/|coverage/'
-git ls-files -z | xargs -0 wc -l 2>/dev/null | sort -rn | sed -n '2,11p'
-npx knip --no-progress || npx ts-prune
+files() { { git diff --name-only --diff-filter=d "$(git merge-base HEAD "$BASE")"; git ls-files -o --exclude-standard; } | sort -u; }
+files | rg '\.(ts|tsx|js|jsx|mjs|cjs|html|css|vue|svelte)$' | xargs rg -n '(^|\s)//|/\*|^\s*\*(\s|/|$)|<!--'
+files | rg '\.(sh|ya?ml|py|toml)$|Dockerfile' | xargs rg -n '#'
+files | rg -v '\.md$' | xargs rg -n 'as unknown|as any|@ts-(ignore|expect-error|nocheck)|biome-ignore|eslint-disable|nolint|noqa'
+files | rg 'biome\.json|eslintrc|eslint\.config' | xargs rg -n '"off"|overrides'
+files | xargs rg -n 'console\.(log|debug|info|warn|error)|\bprint\('
+files | rg 'test|spec' | xargs rg -n "\\[['\"][A-Za-z_][A-Za-z0-9_]*['\"]\\]"
+files | rg '\.(pyc|log|map)$|__pycache__|^dist/|coverage/'
+files | xargs wc -l | sort -rn | head -11
+[ -f package.json ] && npx knip --no-progress
 ```
 
-The first two greps over-match (URLs, `#` in strings); read every hit. Then run the project's lint, typecheck, tests and build.
+Explicit paths make `rg` ignore `-t` and `-g`, so the list is filtered by name first; `xargs` keeps `rg` from reading stdin when the list is empty. The first two greps over-match (URLs, `#` in strings); read every hit. Then run the project's lint, typecheck, tests and build.
 
-## Checklist
-
-- [ ] Zero comments added; any comment touched was replaced by code that says it
-- [ ] No workaround; root cause fixed or blocker reported
-- [ ] No new file over ~400 lines, no function over ~40; big files split by responsibility
-- [ ] No type escape or lint suppression, or each one reported with file:line and reason
-- [ ] Tests use public behavior or seams, no bracket access to privates
-- [ ] Dead code, unused exports, stale plan docs and tracked generated files removed
-- [ ] No stray console/print
-- [ ] Self-check run; lint, typecheck, tests, build pass; exceptions listed in the report
+The report has one line per hit on a line in scope (see **Scope**): fixed, or an exception with file:line, why it can't go, and the options. Lint, typecheck, tests and build pass.
