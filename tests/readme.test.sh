@@ -37,6 +37,7 @@ lacks one of the four install paths
 write nothing, tell me which one failed, and stop
 INSTALL.md?plain=1
 it is the rendered page, not the source
+ignoring upper/lower case and spaces
 SENTENCES
 
 echo "PASS readme.test.sh"

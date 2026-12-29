@@ -51,8 +51,8 @@ Steps:
 2. Use only manifest entries whose "install" path is one of the four paths above ("~" means HOME). Tell me about any other entry and skip it.
 3. Download each entry's "source" file the same way. Compute its SHA-256 with what this OS has: shasum -a 256,
    sha256sum, certutil -hashfile <file> SHA256, or PowerShell Get-FileHash -Algorithm SHA256. Compare it with the
-   entry's "sha256". On a mismatch, try the next source. Never write a file whose hash doesn't match. If no hash
-   tool works, say so and ask me before writing anything.
+   entry's "sha256", ignoring upper/lower case and spaces. On a mismatch, try the next source. Never write a file
+   whose hash doesn't match. If no hash tool works, say so and ask me before writing anything.
    Download and check every entry before writing anything. If any entry has no source with a matching hash, or the
    manifest lacks one of the four install paths, write nothing, tell me which one failed, and stop.
    With a pasted INSTALL.md: if it has no lines of four backticks, it is the rendered page, not the source. Say so,
