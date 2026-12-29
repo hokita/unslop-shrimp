@@ -68,6 +68,7 @@ bundle_tmp="$(mktemp "$ROOT/INSTALL.md.XXXXXX")"
 trap 'rm -f "$manifest_tmp" "$bundle_tmp"' EXIT
 write_manifest > "$manifest_tmp"
 write_bundle > "$bundle_tmp"
+chmod 644 "$manifest_tmp" "$bundle_tmp"
 mv "$manifest_tmp" manifest.json
 mv "$bundle_tmp" INSTALL.md
 echo "wrote manifest.json and INSTALL.md"
