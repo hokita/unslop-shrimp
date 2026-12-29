@@ -22,9 +22,13 @@ purge() {
 
 stale_files() {
   for file in $FILES; do
-    if ! curl -fsSL -o "$SERVED" "$CDN/$file" || [ "$(sha256_of "$SERVED")" != "$(sha256_of "$file")" ]; then
+    if ! curl -fsSL -o "$SERVED" "$CDN/$file"; then
       echo "$file"
+      continue
     fi
+    served_digest="$(sha256_of "$SERVED")" || return 1
+    current_digest="$(sha256_of "$file")" || return 1
+    [ "$served_digest" = "$current_digest" ] || echo "$file"
   done
 }
 
