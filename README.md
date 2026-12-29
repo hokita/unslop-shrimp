@@ -59,9 +59,10 @@ Steps:
    ask me for the source view, and don't guess where files start. Otherwise each file is the text between its
    four-backtick fences, from the line after the opening fence to the line before the closing fence, with a final
    newline. Save it to the temporary folder, then check it against the sha256 line in its section.
-4. For each entry with "mode": "file": if the target doesn't exist, create it and its folder. If it exists with the
-   same SHA-256, leave it. If it differs, show me a unified diff of my file against the new one (diff -u, fc on
-   Windows, or your own line-by-line comparison) and ask: overwrite (first copy my file to
+4. For each entry with "mode": "file": if the target or its folder is a symbolic link, tell me where it points and
+   leave it. If the target doesn't exist, create it and its folder. If it exists with the same SHA-256, leave it.
+   If it differs, show me a unified diff of my file against the new one (diff -u, fc on Windows, or your own
+   line-by-line comparison) and ask: overwrite (first copy my file to
    skills/<skill name>/SKILL.md in this run's backup folder), keep mine, or stop.
 5. For the entry with "mode": "section" (HOME/.claude/CLAUDE.md):
    If the file has a line that starts with "@" and ends with "claude-md-snippet.md", the rules are imported
