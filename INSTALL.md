@@ -124,7 +124,7 @@ The reader's time is the budget. Every sentence must earn its place by telling t
 
 ## ~/.claude/skills/unslop-ui/SKILL.md
 
-sha256: `9569c4fdf35de7650a279a99eed8243e4a1a2638b541607a690712193302f862`
+sha256: `dc4b46e1db0aa297a4940b0f48259ce60e5c5b181a758ede4e7484976d151f59`
 
 ````text
 ---
@@ -150,7 +150,7 @@ Every pixel and word must help the user act. Decoration that signals "AI made th
 | 6 | Grid alignment | Edges that almost line up | Every element on a shared grid/edge |
 | 7 | Consistent radius | 4/8/12/20px mixed | One radius token (plus full-round for pills/avatars) |
 | 8 | Shadows have a light source | Shadows in all directions, colored shadows | One direction, subtle, only for elevation |
-| 9 | One accent color | Several bright colors competing | One accent; other color only for meaning (error, success) |
+| 9 | One accent color | Several bright colors competing | One accent; other colors only for meaning (error, success) or to tell data series apart |
 | 10 | Remove what isn't needed | Sublabels, repeated facts, KPI tiles nobody acts on | Delete, then delete more |
 | 11 | No glows or gradients | Neon glow, gradient text/buttons/backgrounds | Flat color; contrast from value, not effects |
 | 12 | Emoji are not icons | 🔥⚙️💸 as nav/buttons | Icons from rule 2's family |
