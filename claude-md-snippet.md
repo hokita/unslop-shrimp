@@ -20,3 +20,5 @@ No slop UI. Before creating, changing, restyling or reviewing any user interface
 components, copy, empty/loading/error states), invoke the `unslop-ui` skill and follow it, including its
 screenshot-first audit and checklist, without being asked. Put the same requirement in every worker or
 subagent prompt that touches UI.
+
+<!-- end: Skill rules (hokita/unslop-shrimp) -->

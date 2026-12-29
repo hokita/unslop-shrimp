@@ -13,11 +13,25 @@ jobs:
     steps:
       - name: Check out (actions/checkout v7.0.1)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Test build.sh and link.sh
+      - name: Test the scripts
         run: |
           sh tests/build.test.sh
           sh tests/link.test.sh
-      - name: Fail if manifest.json or INSTALL.md is stale
-        run: |
-          sh scripts/build.sh
-          git diff --exit-code -- manifest.json INSTALL.md
+          sh tests/check-built.test.sh
+          sh tests/purge.test.sh
+          sh tests/readme.test.sh
+      - name: Fail if manifest.json or INSTALL.md is stale or untracked
+        run: sh scripts/check-built.sh
+
+  purge-cdn:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: purge-cdn
+      cancel-in-progress: true
+    steps:
+      - name: Check out (actions/checkout v7.0.1)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Purge jsDelivr and wait until it serves this commit
+        run: sh scripts/purge-jsdelivr.sh
