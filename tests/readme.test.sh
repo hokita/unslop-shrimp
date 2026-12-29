@@ -27,6 +27,11 @@ copy it to CLAUDE.md in this run's backup folder
 the three lines that follow the section
 If more than one of these headings exists
 ends with "claude-md-snippet.md"
+skills-backup-YYYYMMDD-HHMMSS
+skills/<skill name>/SKILL.md in this run's backup folder
+Never overwrite or delete anything in any backup folder
+If that folder already exists
+skills/documentation-principles in this run's backup folder
 SENTENCES
 
 echo "PASS readme.test.sh"
