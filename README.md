@@ -112,10 +112,12 @@ step 4 before choosing overwrite. To install a fixed version, replace `main` in 
 
 ## Uninstall
 
-Delete the three folders under `~/.claude/skills/`, and in `~/.claude/CLAUDE.md` the lines from
-`# Skill rules (hokita/unslop-shrimp)` to `<!-- end: Skill rules (hokita/unslop-shrimp) -->`. An install from before
-2026-12-29 has an older heading, `# Skill rules (hokita/skills)` or `# Skill rules (hokita/claude-skills)`, and no end
-line: its section ends with the paragraph under `## UI`. Restore any overwritten file from the newest
+Delete the three folders under `~/.claude/skills/`, and the rules section of `~/.claude/CLAUDE.md`
+as step 5 of the install prompt defines it: from its heading (`# Skill rules (hokita/unslop-shrimp)`, or an older
+`# Skill rules (hokita/skills)` or `# Skill rules (hokita/claude-skills)`) to the line
+`<!-- end: Skill rules (hokita/unslop-shrimp) -->`. If that end line is missing (installs from before 2026-12-29, under
+any of the three headings), the section ends with the last non-blank line of the paragraph under its `## UI` heading.
+Restore any overwritten file from the newest
 `~/.claude/skills-backup-<date>-<time>/`, where it keeps its path under `~/.claude`.
 
 ## Maintaining

@@ -47,4 +47,9 @@ if grep -qF "/reload-skills" "$PROMPT"; then
   fail "prompt suggests /reload-skills, which does not reload CLAUDE.md"
 fi
 
+UNINSTALL="$WORK/uninstall.txt"
+awk '/^## Uninstall/ { inside = 1; next } inside && /^## / { exit } inside { print }' "$REPO/README.md" > "$UNINSTALL"
+grep -qF "If that end line is missing" "$UNINSTALL" || fail "uninstall lacks the range for a section without the end line"
+grep -qF "as step 5 of the install prompt defines it" "$UNINSTALL" || fail "uninstall does not point to step 5's section range"
+
 echo "PASS readme.test.sh"
