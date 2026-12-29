@@ -50,6 +50,18 @@ HEAD
   done
 }
 
+refuse_fence_lines() {
+  status=0
+  for source in $(entries | cut -d ' ' -f 1); do
+    if grep -q '^````' "$source"; then
+      echo "$source: a line starting with four backticks would break INSTALL.md" >&2
+      status=1
+    fi
+  done
+  return "$status"
+}
+
+refuse_fence_lines
 manifest_tmp="$(mktemp "$ROOT/manifest.json.XXXXXX")"
 bundle_tmp="$(mktemp "$ROOT/INSTALL.md.XXXXXX")"
 trap 'rm -f "$manifest_tmp" "$bundle_tmp"' EXIT
