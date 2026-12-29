@@ -32,6 +32,9 @@ skills/<skill name>/SKILL.md in this run's backup folder
 Never overwrite or delete anything in any backup folder
 If that folder already exists
 skills/documentation-principles in this run's backup folder
+Download and check every entry before writing anything
+lacks one of the four install paths
+write nothing, tell me which one failed, and stop
 SENTENCES
 
 echo "PASS readme.test.sh"

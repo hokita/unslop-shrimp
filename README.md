@@ -51,6 +51,8 @@ Steps:
    sha256sum, certutil -hashfile <file> SHA256, or PowerShell Get-FileHash -Algorithm SHA256. Compare it with the
    entry's "sha256". On a mismatch, try the next source. Never write a file whose hash doesn't match. If no hash
    tool works, say so and ask me before writing anything.
+   Download and check every entry before writing anything. If any entry has no source with a matching hash, or the
+   manifest lacks one of the four install paths, write nothing, tell me which one failed, and stop.
    With a pasted INSTALL.md, each file is the text between its four-backtick fences, from the line after the opening
    fence to the line before the closing fence, with a final newline. Save it to the temporary folder, then check it
    against the sha256 line in its section.
