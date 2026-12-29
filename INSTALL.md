@@ -10,7 +10,7 @@ opening fence and ends with the line before the closing fence, including its fin
 
 ## ~/.claude/skills/unslop-code/SKILL.md
 
-sha256: `96ca90aa54f7d62f35b438a15ce743137c4c579b4f48e50a609c029c0fa1829c`
+sha256: `969cc035e9a3a4b0f1966915a8cfb5ca484b56038b4959a32c0d8043474fae14`
 
 ````text
 ---
@@ -21,6 +21,8 @@ description: Use when writing, changing, refactoring or reviewing code in any pr
 # Unslop Code
 
 Code is read far more often than it is written. Every line must state its intent by itself, and nothing that does no work may stay tracked.
+
+**Scope:** the rules apply to the lines a task adds or changes. A cleanup or audit task applies them to the whole repo.
 
 ## Rules
 
@@ -64,42 +66,34 @@ Code is read far more often than it is written. Every line must state its intent
 
 ## Pre-finish self-check (mechanical, run it)
 
-Every `rg` takes an explicit path (`.`): without one it reads stdin and hangs in a non-interactive shell. Adjust globs to the project; report each hit as fixed or as a reported exception.
+`files` lists what the check reads. For a cleanup or audit task it is every tracked file: `files() { git ls-files -z; }`. For any other task it is the files the task added or changed, against `BASE`, the commit the task started from:
 
 ```bash
-rg -n --hidden -g '!node_modules' -g '!dist' -g '!*.lock' -g '!pnpm-lock.yaml' '(^|\s)//|/\*|^\s*\*(\s|/|$)|<!--' -t ts -t js -t html -t css .
-rg -n -g '!node_modules' '#' -t sh -t yaml -t py .
-rg -n -g '!node_modules' -g '!*.md' 'as unknown|as any|@ts-(ignore|expect-error|nocheck)|biome-ignore|eslint-disable|nolint|noqa' .
-rg -n -uu -g 'biome.json*' -g '.eslintrc*' -g 'eslint.config.*' -g '!node_modules' '"off"|overrides' .
-rg -n -g '!node_modules' 'console\.(log|debug|info|warn|error)|\bprint\(' .
-rg -n -g '*test*' -g '*spec*' -g '!node_modules' "\\[['\"][A-Za-z_][A-Za-z0-9_]*['\"]\\]" .
-git ls-files | rg '\.(pyc|log|map)$|__pycache__|^dist/|coverage/'
-git ls-files -z | xargs -0 wc -l 2>/dev/null | sort -rn | sed -n '2,11p'
-npx knip --no-progress || npx ts-prune
+files() { { git diff -z --name-only --diff-filter=d "$(git merge-base HEAD "$BASE")"; git ls-files -z -o --exclude-standard; } | sort -zu; }
+files | rg --null-data '\.(ts|tsx|js|jsx|mjs|cjs|html|css|vue|svelte)$' | xargs -0 rg -n '(^|\s)//|/\*|^\s*\*(\s|/|$)|<!--' /dev/null
+files | rg --null-data '\.(sh|ya?ml|py|toml)$|Dockerfile' | xargs -0 rg -n '#' /dev/null
+files | rg --null-data -v '\.md$' | xargs -0 rg -n 'as unknown|as any|@ts-(ignore|expect-error|nocheck)|biome-ignore|eslint-disable|nolint|noqa' /dev/null
+files | rg --null-data 'biome\.json|eslintrc|eslint\.config' | xargs -0 rg -n '"off"|overrides' /dev/null
+files | xargs -0 rg -n 'console\.(log|debug|info|warn|error)|\bprint\(' /dev/null
+files | rg --null-data 'test|spec' | xargs -0 rg -n "\\[['\"][A-Za-z_][A-Za-z0-9_]*['\"]\\]" /dev/null
+files | rg --null-data '\.(pyc|log|map)$|__pycache__|^dist/|coverage/' | tr '\0' '\n'
+files | xargs -0 wc -l /dev/null | sort -rn | head -11
+[ -f package.json ] && npx knip --no-progress
 ```
 
-The first two greps over-match (URLs, `#` in strings); read every hit. Then run the project's lint, typecheck, tests and build.
+Explicit paths make `rg` ignore `-t` and `-g`, so the list is filtered by name first. The list is NUL-separated so a name with spaces stays one path, and `/dev/null` is always a path so an empty list searches nothing rather than the whole repo. The first two greps over-match (URLs, `#` in strings); read every hit. Then run the project's lint, typecheck, tests and build.
 
-## Checklist
-
-- [ ] Zero comments added; any comment touched was replaced by code that says it
-- [ ] No workaround; root cause fixed or blocker reported
-- [ ] No new file over ~400 lines, no function over ~40; big files split by responsibility
-- [ ] No type escape or lint suppression, or each one reported with file:line and reason
-- [ ] Tests use public behavior or seams, no bracket access to privates
-- [ ] Dead code, unused exports, stale plan docs and tracked generated files removed
-- [ ] No stray console/print
-- [ ] Self-check run; lint, typecheck, tests, build pass; exceptions listed in the report
+The report has one line per hit on a line in scope (see **Scope**): fixed, or an exception with file:line, why it can't go, and the options. Lint, typecheck, tests and build pass.
 ````
 
 ## ~/.claude/skills/unslop-docs/SKILL.md
 
-sha256: `72c6c7d876d849c43e3489b378423351e1558d9675a433bd968439be32422cc6`
+sha256: `5943b353804c7f070cbd46529a7a4d672a9096c1e98798df9eea2e74e4e941b9`
 
 ````text
 ---
 name: unslop-docs
-description: Use before writing or rewriting any document or page a person will read - HTML artifact pages, status pages, plans, design docs, reports, RCAs, PR descriptions, READMEs, worker result files - and when briefing a worker to write one. Sets how the content is chosen and ordered; design/format skills still apply on top.
+description: Use before writing or rewriting any document or page a person will read - HTML artifact pages, status pages, plans, design docs, reports, RCAs, PR descriptions, READMEs, worker result files - and when briefing a worker to write one. Design and format skills still apply.
 ---
 
 # Unslop Docs
@@ -109,13 +103,13 @@ The reader's time is the budget. Every sentence must earn its place by telling t
 ## Rules
 
 1. **Respect the reader's time.** Say who the page is for and what they must do or decide. Cut anything that doesn't serve that.
-2. **Maximize information density, not length.** Prefer a table or a list of facts over paragraphs of narrative. A short page that's complete beats a long page that's thorough-looking.
+2. **Maximize information density, not length.** A short page that's complete beats a long page that's thorough-looking.
 3. **Lead with decisions and conclusions.** First screen: the verdict, the current state, and whether anything is needed from the reader. Detail and evidence come after.
 4. **Concrete facts over generic explanations.** Numbers, commit SHAs, PR numbers, run IDs, dates, file:line, exact settings. Don't explain what a "fallback" or a "deploy" is in general. Explain what happened here.
 5. **Explain rationale, constraints and trade-offs.** For every decision or recommendation: why it was chosen, what limits it, and what was given up. A bare "we did X" isn't enough.
 6. **Avoid redundancy and unnecessary sections.** Say each fact once. No intro that repeats the title, no closing summary that repeats the body, no empty or boilerplate sections.
 7. **Ground technical claims in verified sources.** Before writing, re-check current state (gh, git, deploy runs, config on main, the actual report files). Don't copy state from memory or an earlier summary. Cite the source next to the claim (PR, run ID, file, command) and give the date checked.
-8. **Visuals first, as little prose as possible.** Show structural, comparative, sequential or numeric information as a visual: a diagram for structure or flow, a chart for numbers and trends, a table for comparisons. Use text only for what the visual cannot say, such as the conclusion, a reason, or a caveat.
+8. **Visuals first, as little prose as possible.** Show structural, comparative, sequential or numeric information as a visual: a diagram for structure or flow, a chart for numbers and trends, a table for comparisons, a list for a set of facts. Use text only for what the visual cannot say, such as the conclusion, a reason, or a caveat.
 9. **Never sacrifice accuracy for brevity.** Cut words, not qualifiers that change meaning. Keep failures, caveats and unknowns visible. If a number was revised, show old and new.
 
 ## Before publishing, check
@@ -130,7 +124,7 @@ The reader's time is the budget. Every sentence must earn its place by telling t
 
 ## ~/.claude/skills/unslop-ui/SKILL.md
 
-sha256: `33607abed7b95e746de3622c2fd51b745e2c2e04e162143f48c2c46a2fef2b0b`
+sha256: `dc4b46e1db0aa297a4940b0f48259ce60e5c5b181a758ede4e7484976d151f59`
 
 ````text
 ---
@@ -140,11 +134,9 @@ description: Use when creating, changing, restyling or reviewing any user interf
 
 # Unslop UI
 
-Rules informed by public writing on removing AI slop from UI.
-
 Every pixel and word must help the user act. Decoration that signals "AI made this" erodes trust; delete it. If the project has its own design rules, they win.
 
-**Game exemption:** in-game effects (particles, landing glows, shakes, ceremony effects on the play field) are gameplay feedback and are exempt from rule 11. Menus, panels, HUD and copy in games follow all 20 rules. They must still respect `prefers-reduced-motion`.
+**Game exemption:** in-game effects (particles, landing glows, shakes, ceremony effects on the play field) are gameplay feedback and are exempt from rule 11. Menus, panels, HUD and copy in games follow all 20 rules. In-game effects must still respect `prefers-reduced-motion`.
 
 ## The 20 rules
 
@@ -158,7 +150,7 @@ Every pixel and word must help the user act. Decoration that signals "AI made th
 | 6 | Grid alignment | Edges that almost line up | Every element on a shared grid/edge |
 | 7 | Consistent radius | 4/8/12/20px mixed | One radius token (plus full-round for pills/avatars) |
 | 8 | Shadows have a light source | Shadows in all directions, colored shadows | One direction, subtle, only for elevation |
-| 9 | One accent color | Several bright colors competing | One accent; other color only for meaning (error, success) |
+| 9 | One accent color | Several bright colors competing | One accent; other colors only for meaning (error, success) or to tell data series apart |
 | 10 | Remove what isn't needed | Sublabels, repeated facts, KPI tiles nobody acts on | Delete, then delete more |
 | 11 | No glows or gradients | Neon glow, gradient text/buttons/backgrounds | Flat color; contrast from value, not effects |
 | 12 | Emoji are not icons | 🔥⚙️💸 as nav/buttons | Icons from rule 2's family |
@@ -207,13 +199,15 @@ rg -n 'border-left:\s*[2-9]px|border-l-[2-9]|border-l-(4|8)' .
 rg -n 'gradient\(|bg-gradient|from-\w+-\d+ to-|text-shadow|drop-shadow|shadow-\w+-\d+/|glow' .
 rg -n 'text-transform:\s*uppercase|\buppercase\b|tracking-widest' .
 rg -n 'animate-ping|animate-pulse|pulse' .
-rg -n '[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]' -g '*.{tsx,jsx,ts,js,html,vue,svelte}' .
+rg -n '\p{Extended_Pictographic}' -g '*.{tsx,jsx,ts,js,html,vue,svelte}' .
 rg -no 'text-(xs|sm|base|lg|xl|[2-9]xl)|font-size:\s*[0-9.]+(px|rem)' . | sed 's/.*://' | sort | uniq -c | sort -rn
 rg -no 'rounded(-\w+)?|border-radius:\s*[0-9.]+(px|rem)' . | sed 's/.*://' | sort | uniq -c | sort -rn
 rg -n '>(Submit|OK|Continue|Click here)<|"(Submit|OK)"' .
 ```
 
 Every `rg` takes an explicit path; read every hit (many are legitimate). Then check states and access by hand on the screenshots.
+
+Before finishing any UI task: before/after screenshots of each changed screen (desktop + phone), and the report lists every exception with file:line and reason.
 
 ## Red flags
 
@@ -225,16 +219,6 @@ Every `rg` takes an explicit path; read every hit (many are legitimate). Then ch
 | "I'll label the section" | If the content says it, the label is noise |
 | "Just one more card" | Group with spacing; borders are a last resort |
 | "It's only a placeholder number" | Placeholders ship; show real data or nothing |
-
-## Checklist before finishing
-
-- [ ] Before/after screenshots per changed screen (desktop + phone)
-- [ ] Inventory per screen with rule numbers; all fixed or listed as a reported exception
-- [ ] Empty, loading, error states present and honest
-- [ ] Contrast, focus visible, no hover-only, reduced motion checked
-- [ ] One accent, one radius, one icon family, ≤ 4 font sizes per screen
-- [ ] No invented numbers, no dead controls, one primary action per view
-- [ ] Mechanical self-check run; exceptions reported with file:line and reason
 ````
 
 ## ~/.claude/CLAUDE.md

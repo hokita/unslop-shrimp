@@ -5,11 +5,9 @@ description: Use when creating, changing, restyling or reviewing any user interf
 
 # Unslop UI
 
-Rules informed by public writing on removing AI slop from UI.
-
 Every pixel and word must help the user act. Decoration that signals "AI made this" erodes trust; delete it. If the project has its own design rules, they win.
 
-**Game exemption:** in-game effects (particles, landing glows, shakes, ceremony effects on the play field) are gameplay feedback and are exempt from rule 11. Menus, panels, HUD and copy in games follow all 20 rules. They must still respect `prefers-reduced-motion`.
+**Game exemption:** in-game effects (particles, landing glows, shakes, ceremony effects on the play field) are gameplay feedback and are exempt from rule 11. Menus, panels, HUD and copy in games follow all 20 rules. In-game effects must still respect `prefers-reduced-motion`.
 
 ## The 20 rules
 
@@ -23,7 +21,7 @@ Every pixel and word must help the user act. Decoration that signals "AI made th
 | 6 | Grid alignment | Edges that almost line up | Every element on a shared grid/edge |
 | 7 | Consistent radius | 4/8/12/20px mixed | One radius token (plus full-round for pills/avatars) |
 | 8 | Shadows have a light source | Shadows in all directions, colored shadows | One direction, subtle, only for elevation |
-| 9 | One accent color | Several bright colors competing | One accent; other color only for meaning (error, success) |
+| 9 | One accent color | Several bright colors competing | One accent; other colors only for meaning (error, success) or to tell data series apart |
 | 10 | Remove what isn't needed | Sublabels, repeated facts, KPI tiles nobody acts on | Delete, then delete more |
 | 11 | No glows or gradients | Neon glow, gradient text/buttons/backgrounds | Flat color; contrast from value, not effects |
 | 12 | Emoji are not icons | 🔥⚙️💸 as nav/buttons | Icons from rule 2's family |
@@ -72,13 +70,15 @@ rg -n 'border-left:\s*[2-9]px|border-l-[2-9]|border-l-(4|8)' .
 rg -n 'gradient\(|bg-gradient|from-\w+-\d+ to-|text-shadow|drop-shadow|shadow-\w+-\d+/|glow' .
 rg -n 'text-transform:\s*uppercase|\buppercase\b|tracking-widest' .
 rg -n 'animate-ping|animate-pulse|pulse' .
-rg -n '[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]' -g '*.{tsx,jsx,ts,js,html,vue,svelte}' .
+rg -n '\p{Extended_Pictographic}' -g '*.{tsx,jsx,ts,js,html,vue,svelte}' .
 rg -no 'text-(xs|sm|base|lg|xl|[2-9]xl)|font-size:\s*[0-9.]+(px|rem)' . | sed 's/.*://' | sort | uniq -c | sort -rn
 rg -no 'rounded(-\w+)?|border-radius:\s*[0-9.]+(px|rem)' . | sed 's/.*://' | sort | uniq -c | sort -rn
 rg -n '>(Submit|OK|Continue|Click here)<|"(Submit|OK)"' .
 ```
 
 Every `rg` takes an explicit path; read every hit (many are legitimate). Then check states and access by hand on the screenshots.
+
+Before finishing any UI task: before/after screenshots of each changed screen (desktop + phone), and the report lists every exception with file:line and reason.
 
 ## Red flags
 
@@ -90,13 +90,3 @@ Every `rg` takes an explicit path; read every hit (many are legitimate). Then ch
 | "I'll label the section" | If the content says it, the label is noise |
 | "Just one more card" | Group with spacing; borders are a last resort |
 | "It's only a placeholder number" | Placeholders ship; show real data or nothing |
-
-## Checklist before finishing
-
-- [ ] Before/after screenshots per changed screen (desktop + phone)
-- [ ] Inventory per screen with rule numbers; all fixed or listed as a reported exception
-- [ ] Empty, loading, error states present and honest
-- [ ] Contrast, focus visible, no hover-only, reduced motion checked
-- [ ] One accent, one radius, one icon family, ≤ 4 font sizes per screen
-- [ ] No invented numbers, no dead controls, one primary action per view
-- [ ] Mechanical self-check run; exceptions reported with file:line and reason
