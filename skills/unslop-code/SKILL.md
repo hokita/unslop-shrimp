@@ -51,21 +51,21 @@ Code is read far more often than it is written. Every line must state its intent
 
 ## Pre-finish self-check (mechanical, run it)
 
-`files` lists what the check reads. For a cleanup or audit task it is every tracked file: `files() { git ls-files; }`. For any other task it is the files the task added or changed, against `BASE`, the commit the task started from:
+`files` lists what the check reads. For a cleanup or audit task it is every tracked file: `files() { git ls-files -z; }`. For any other task it is the files the task added or changed, against `BASE`, the commit the task started from:
 
 ```bash
-files() { { git diff --name-only --diff-filter=d "$(git merge-base HEAD "$BASE")"; git ls-files -o --exclude-standard; } | sort -u; }
-files | rg '\.(ts|tsx|js|jsx|mjs|cjs|html|css|vue|svelte)$' | xargs rg -n '(^|\s)//|/\*|^\s*\*(\s|/|$)|<!--'
-files | rg '\.(sh|ya?ml|py|toml)$|Dockerfile' | xargs rg -n '#'
-files | rg -v '\.md$' | xargs rg -n 'as unknown|as any|@ts-(ignore|expect-error|nocheck)|biome-ignore|eslint-disable|nolint|noqa'
-files | rg 'biome\.json|eslintrc|eslint\.config' | xargs rg -n '"off"|overrides'
-files | xargs rg -n 'console\.(log|debug|info|warn|error)|\bprint\('
-files | rg 'test|spec' | xargs rg -n "\\[['\"][A-Za-z_][A-Za-z0-9_]*['\"]\\]"
-files | rg '\.(pyc|log|map)$|__pycache__|^dist/|coverage/'
-files | xargs wc -l | sort -rn | head -11
+files() { { git diff -z --name-only --diff-filter=d "$(git merge-base HEAD "$BASE")"; git ls-files -z -o --exclude-standard; } | sort -zu; }
+files | rg --null-data '\.(ts|tsx|js|jsx|mjs|cjs|html|css|vue|svelte)$' | xargs -0 rg -n '(^|\s)//|/\*|^\s*\*(\s|/|$)|<!--' /dev/null
+files | rg --null-data '\.(sh|ya?ml|py|toml)$|Dockerfile' | xargs -0 rg -n '#' /dev/null
+files | rg --null-data -v '\.md$' | xargs -0 rg -n 'as unknown|as any|@ts-(ignore|expect-error|nocheck)|biome-ignore|eslint-disable|nolint|noqa' /dev/null
+files | rg --null-data 'biome\.json|eslintrc|eslint\.config' | xargs -0 rg -n '"off"|overrides' /dev/null
+files | xargs -0 rg -n 'console\.(log|debug|info|warn|error)|\bprint\(' /dev/null
+files | rg --null-data 'test|spec' | xargs -0 rg -n "\\[['\"][A-Za-z_][A-Za-z0-9_]*['\"]\\]" /dev/null
+files | rg --null-data '\.(pyc|log|map)$|__pycache__|^dist/|coverage/' | tr '\0' '\n'
+files | xargs -0 wc -l /dev/null | sort -rn | head -11
 [ -f package.json ] && npx knip --no-progress
 ```
 
-Explicit paths make `rg` ignore `-t` and `-g`, so the list is filtered by name first; `xargs` keeps `rg` from reading stdin when the list is empty. The first two greps over-match (URLs, `#` in strings); read every hit. Then run the project's lint, typecheck, tests and build.
+Explicit paths make `rg` ignore `-t` and `-g`, so the list is filtered by name first. The list is NUL-separated so a name with spaces stays one path, and `/dev/null` is always a path so an empty list searches nothing rather than the whole repo. The first two greps over-match (URLs, `#` in strings); read every hit. Then run the project's lint, typecheck, tests and build.
 
 The report has one line per hit on a line in scope (see **Scope**): fixed, or an exception with file:line, why it can't go, and the options. Lint, typecheck, tests and build pass.
