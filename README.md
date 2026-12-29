@@ -45,7 +45,9 @@ Steps:
    a) the shell: curl -fsSL -o <file> <url>  (in Windows PowerShell use curl.exe, or Invoke-WebRequest -OutFile <file>);
    b) WebFetch, asking for the complete file verbatim, then save exactly what it returns;
    c) the same path under https://cdn.jsdelivr.net/gh/hokita/unslop-shrimp@main/ with a), then b).
-   If all fail, stop and ask me to paste INSTALL.md from https://github.com/hokita/unslop-shrimp/blob/main/INSTALL.md
+   If all fail, stop and ask me to paste the source of INSTALL.md: open
+   https://github.com/hokita/unslop-shrimp/blob/main/INSTALL.md?plain=1 and use the page's "Copy raw file" button,
+   or click in the code and select all.
 2. Use only manifest entries whose "install" path is one of the four paths above ("~" means HOME). Tell me about any other entry and skip it.
 3. Download each entry's "source" file the same way. Compute its SHA-256 with what this OS has: shasum -a 256,
    sha256sum, certutil -hashfile <file> SHA256, or PowerShell Get-FileHash -Algorithm SHA256. Compare it with the
@@ -53,9 +55,10 @@ Steps:
    tool works, say so and ask me before writing anything.
    Download and check every entry before writing anything. If any entry has no source with a matching hash, or the
    manifest lacks one of the four install paths, write nothing, tell me which one failed, and stop.
-   With a pasted INSTALL.md, each file is the text between its four-backtick fences, from the line after the opening
-   fence to the line before the closing fence, with a final newline. Save it to the temporary folder, then check it
-   against the sha256 line in its section.
+   With a pasted INSTALL.md: if it has no lines of four backticks, it is the rendered page, not the source. Say so,
+   ask me for the source view, and don't guess where files start. Otherwise each file is the text between its
+   four-backtick fences, from the line after the opening fence to the line before the closing fence, with a final
+   newline. Save it to the temporary folder, then check it against the sha256 line in its section.
 4. For each entry with "mode": "file": if the target doesn't exist, create it and its folder. If it exists with the
    same SHA-256, leave it. If it differs, show me a unified diff of my file against the new one (diff -u, fc on
    Windows, or your own line-by-line comparison) and ask: overwrite (first copy my file to
@@ -88,7 +91,10 @@ Steps:
 ### If downloads are blocked
 
 The prompt needs `raw.githubusercontent.com` or `cdn.jsdelivr.net`. If a proxy or your Claude Code settings block
-both, Claude asks for [INSTALL.md](INSTALL.md) instead. Open it in a browser, copy the whole page and paste it.
+both, Claude asks for INSTALL.md instead. Open
+[its source view](https://github.com/hokita/unslop-shrimp/blob/main/INSTALL.md?plain=1), use **Copy raw file** (or
+click in the code and select all), and paste it. A copy of the rendered page can't pass the hash check, and Claude
+asks again.
 Every file in it carries the same SHA-256 as `manifest.json`, so pasted text is checked the same way.
 
 jsDelivr keeps each file for up to 12 hours. After every push to `main`, CI clears its copy and waits until it

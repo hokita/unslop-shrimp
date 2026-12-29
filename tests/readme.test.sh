@@ -35,6 +35,8 @@ skills/documentation-principles in this run's backup folder
 Download and check every entry before writing anything
 lacks one of the four install paths
 write nothing, tell me which one failed, and stop
+INSTALL.md?plain=1
+it is the rendered page, not the source
 SENTENCES
 
 echo "PASS readme.test.sh"
