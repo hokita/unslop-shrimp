@@ -16,6 +16,6 @@
     { "source": "claude-md-snippet.md",
       "install": "~/.claude/CLAUDE.md",
       "mode": "section",
-      "sha256": "5e37bb927f62197c08f46f00ef16d098975bcd955c9affd290b50c9b14966719" }
+      "sha256": "437194a512b755528c24bc683644dca4871e7dcc4ab921788eb0085ccd76f1df" }
   ]
 }

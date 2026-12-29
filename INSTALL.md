@@ -238,7 +238,7 @@ Every `rg` takes an explicit path; read every hit (many are legitimate). Then ch
 
 ## ~/.claude/CLAUDE.md
 
-sha256: `5e37bb927f62197c08f46f00ef16d098975bcd955c9affd290b50c9b14966719`
+sha256: `437194a512b755528c24bc683644dca4871e7dcc4ab921788eb0085ccd76f1df`
 
 ````text
 # Skill rules (hokita/unslop-shrimp)
@@ -263,4 +263,6 @@ No slop UI. Before creating, changing, restyling or reviewing any user interface
 components, copy, empty/loading/error states), invoke the `unslop-ui` skill and follow it, including its
 screenshot-first audit and checklist, without being asked. Put the same requirement in every worker or
 subagent prompt that touches UI.
+
+<!-- end: Skill rules (hokita/unslop-shrimp) -->
 ````

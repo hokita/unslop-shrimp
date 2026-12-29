@@ -19,6 +19,7 @@ jobs:
           sh tests/link.test.sh
           sh tests/check-built.test.sh
           sh tests/purge.test.sh
+          sh tests/readme.test.sh
       - name: Fail if manifest.json or INSTALL.md is stale or untracked
         run: sh scripts/check-built.sh
 

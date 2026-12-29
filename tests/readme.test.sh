@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+REPO="$(CDPATH= cd "$(dirname "$0")/.." && pwd)"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
+fail() { echo "FAIL: $1"; exit 1; }
+
+PROMPT="$WORK/prompt.txt"
+awk '/^## Install or update/ { section = 1 }
+  section && /^```text$/ { inside = 1; next }
+  inside && /^```$/ { exit }
+  inside { print }' "$REPO/README.md" > "$PROMPT"
+[ -s "$PROMPT" ] || fail "no install prompt found in README.md"
+
+MARKER="<!-- end: Skill rules (hokita/unslop-shrimp) -->"
+[ "$(tail -n 1 "$REPO/claude-md-snippet.md")" = "$MARKER" ] || fail "claude-md-snippet.md does not end with the end marker"
+
+while IFS= read -r sentence; do
+  grep -qF -- "$sentence" "$PROMPT" || fail "prompt lacks: $sentence"
+done <<SENTENCES
+$MARKER
+ends with the first line after
+the last line of the paragraph under its "## UI" heading
+copy it to CLAUDE.md in this run's backup folder
+the three lines that follow the section
+If more than one of these headings exists
+ends with "claude-md-snippet.md"
+SENTENCES
+
+echo "PASS readme.test.sh"

@@ -8,7 +8,7 @@ prompt into Claude Code. No git needed, and it works on macOS, Linux and Windows
 | `~/.claude/skills/unslop-code/SKILL.md` | No comments, workarounds, type escapes or lint suppressions; small files; a mechanical self-check |
 | `~/.claude/skills/unslop-docs/SKILL.md` | How to choose and order content in any document or page a person reads. Called `documentation-principles` before 2026-12-29 |
 | `~/.claude/skills/unslop-ui/SKILL.md` | 20 UI rules, required states and access checks, and an audit workflow |
-| `~/.claude/CLAUDE.md`, section `# Skill rules (hokita/unslop-shrimp)` | Makes Claude invoke the three skills without being asked. Added to the end of the file; the rest of the file is left alone |
+| `~/.claude/CLAUDE.md`, section `# Skill rules (hokita/unslop-shrimp)` | Makes Claude invoke the three skills without being asked. Added to the end of the file and closed by an `<!-- end: … -->` line; the rest of the file is left alone |
 
 `~` is your home directory: `$HOME` on macOS and Linux, `%USERPROFILE%` on Windows.
 
@@ -53,14 +53,21 @@ Steps:
    same SHA-256, leave it. If it differs, show me a unified diff of my file against the new one (diff -u, fc on
    Windows, or your own line-by-line comparison) and ask: overwrite (copy my file to the backup folder first),
    keep mine, or stop.
-5. For the entry with "mode": "section" (HOME/.claude/CLAUDE.md): the section heading is a line exactly
-   "# Skill rules (hokita/unslop-shrimp)", or an older "# Skill rules (hokita/skills)" or
-   "# Skill rules (hokita/claude-skills)". If the file has none of them, show me the snippet and ask, then append
-   it at the end after one blank line (create the file if it is missing). If one exists, the section runs from it
-   to the line before the next line starting with "# ", or to the end of the file; an older heading always counts
-   as different, so it gets replaced by the new snippet. Compare it with the snippet, ignoring blank lines at the
-   end of either. If they match, leave the file alone. If not, show me the diff and ask before replacing only that
-   section, keeping one blank line before the next heading. Never change anything else in the file.
+5. For the entry with "mode": "section" (HOME/.claude/CLAUDE.md):
+   If the file has a line that starts with "@" and ends with "claude-md-snippet.md", the rules are imported
+   from a checkout of the repo: tell me and leave the file alone.
+   The section starts at a line exactly "# Skill rules (hokita/unslop-shrimp)", or an older
+   "# Skill rules (hokita/skills)" or "# Skill rules (hokita/claude-skills)". It ends with the first line after
+   it that is exactly "<!-- end: Skill rules (hokita/unslop-shrimp) -->". If there is no such line (installed
+   before the marker existed), it ends with the last line of the paragraph under its "## UI" heading; if no
+   "## UI" heading comes before the next line starting with "# ", stop and ask me where the section ends.
+   If more than one of these headings exists, tell me and ask which one to update.
+   If the file has none of them, show me the snippet and ask, then append it at the end after one blank line
+   (create the file if it is missing).
+   Otherwise compare the section with the snippet, ignoring blank lines at the end of either. If they match,
+   leave the file alone. If not, show me the diff and the three lines that follow the section (they are kept),
+   and ask. Before changing the file, copy it to CLAUDE.md in this run's backup folder. Replace only the
+   section, keeping one blank line before what follows. Never change anything else in the file.
 6. If HOME/.claude/skills/documentation-principles exists, it is the old name of unslop-docs from an earlier install.
    Tell me it would load as a duplicate set of the same rules, show its SKILL.md "name:" line, and ask: move it to
    the backup folder, or keep it. Move it only if I agree, and never to another place inside HOME/.claude/skills.
@@ -88,8 +95,10 @@ step 4 before choosing overwrite. To install a fixed version, replace `main` in 
 
 ## Uninstall
 
-Delete the three folders under `~/.claude/skills/` and the `# Skill rules (hokita/unslop-shrimp)` section of
-`~/.claude/CLAUDE.md` (or an older `# Skill rules (hokita/skills)` or `# Skill rules (hokita/claude-skills)`). Restore any overwritten file from `~/.claude/skills-backup-<date>/`.
+Delete the three folders under `~/.claude/skills/`, and in `~/.claude/CLAUDE.md` the lines from
+`# Skill rules (hokita/unslop-shrimp)` to `<!-- end: Skill rules (hokita/unslop-shrimp) -->`. An install from before
+2026-12-29 has an older heading, `# Skill rules (hokita/skills)` or `# Skill rules (hokita/claude-skills)`, and no end
+line: its section ends with the paragraph under `## UI`. Restore any overwritten file from `~/.claude/skills-backup-<date>/`.
 
 ## Maintaining
 
@@ -106,6 +115,7 @@ sh tests/build.test.sh
 sh tests/link.test.sh
 sh tests/check-built.test.sh
 sh tests/purge.test.sh
+sh tests/readme.test.sh
 ```
 
 Commit the regenerated files with the change. CI fails if `manifest.json` or `INSTALL.md` doesn't match the sources or isn't committed.
