@@ -76,8 +76,9 @@ The prompt needs `raw.githubusercontent.com` or `cdn.jsdelivr.net`. If a proxy o
 both, Claude asks for [INSTALL.md](INSTALL.md) instead. Open it in a browser, copy the whole page and paste it.
 Every file in it carries the same SHA-256 as `manifest.json`, so pasted text is checked the same way.
 
-jsDelivr can serve a copy of `main` up to about 12 hours old. If its hash doesn't match right after a push, it is
-stale, so wait or use raw.githubusercontent.com.
+jsDelivr keeps each file for up to 12 hours. After every push to `main`, CI clears its copy and waits until it
+serves the new files, so its copy is stale for about the first ten minutes after a push at most. A stale copy fails
+the hash check and the prompt stops without writing; run it again later.
 
 ### What the hash check does not cover
 
@@ -104,6 +105,7 @@ sh scripts/build.sh
 sh tests/build.test.sh
 sh tests/link.test.sh
 sh tests/check-built.test.sh
+sh tests/purge.test.sh
 ```
 
 Commit the regenerated files with the change. CI fails if `manifest.json` or `INSTALL.md` doesn't match the sources or isn't committed.
