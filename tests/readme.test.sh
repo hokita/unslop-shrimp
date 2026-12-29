@@ -39,6 +39,12 @@ INSTALL.md?plain=1
 it is the rendered page, not the source
 ignoring upper/lower case and spaces
 is a symbolic link
+For each of the three skill files
+start a new Claude Code session
 SENTENCES
+
+if grep -qF "/reload-skills" "$PROMPT"; then
+  fail "prompt suggests /reload-skills, which does not reload CLAUDE.md"
+fi
 
 echo "PASS readme.test.sh"

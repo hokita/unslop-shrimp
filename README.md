@@ -83,10 +83,11 @@ Steps:
    Tell me it would load as a duplicate set of the same rules, show its SKILL.md "name:" line, and ask: move it to
    skills/documentation-principles in this run's backup folder, or keep it. Move it only if I agree, and never to
    another place inside HOME/.claude/skills.
-7. Check: list HOME/.claude/skills/*/SKILL.md. For each installed file show its "name:" line and its SHA-256 next
-   to the manifest's. Tell me what was created, updated, moved, left alone or skipped. Then tell me to run
-   /reload-skills (or start a new session) and check that unslop-code, unslop-docs and unslop-ui each appear once
-   and documentation-principles does not.
+7. Check: list HOME/.claude/skills/*/SKILL.md. For each of the three skill files show its "name:" line and its
+   SHA-256 next to the manifest's. For CLAUDE.md, say whether its section now equals the snippet. Tell me what
+   was created, updated, moved, left alone or skipped, and the backup folder's path if one was made. Then tell me
+   to start a new Claude Code session (CLAUDE.md is read only at session start) and check that unslop-code,
+   unslop-docs and unslop-ui each appear once and documentation-principles does not.
 ```
 
 ### If downloads are blocked
