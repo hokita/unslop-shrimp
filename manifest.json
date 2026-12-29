@@ -8,7 +8,7 @@
     { "source": "skills/unslop-docs/SKILL.md",
       "install": "~/.claude/skills/unslop-docs/SKILL.md",
       "mode": "file",
-      "sha256": "72c6c7d876d849c43e3489b378423351e1558d9675a433bd968439be32422cc6" },
+      "sha256": "5943b353804c7f070cbd46529a7a4d672a9096c1e98798df9eea2e74e4e941b9" },
     { "source": "skills/unslop-ui/SKILL.md",
       "install": "~/.claude/skills/unslop-ui/SKILL.md",
       "mode": "file",
