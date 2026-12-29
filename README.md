@@ -70,8 +70,9 @@ Steps:
    The section starts at a line exactly "# Skill rules (hokita/unslop-shrimp)", or an older
    "# Skill rules (hokita/skills)" or "# Skill rules (hokita/claude-skills)". It ends with the first line after
    it that is exactly "<!-- end: Skill rules (hokita/unslop-shrimp) -->". If there is no such line (installed
-   before the marker existed), it ends with the last line of the paragraph under its "## UI" heading; if no
-   "## UI" heading comes before the next line starting with "# ", stop and ask me where the section ends.
+   before the marker existed), it ends with the last non-blank line of the paragraph under its "## UI" heading;
+   the blank line after it is not part of the section. If no "## UI" heading comes before the next line starting
+   with "# ", stop and ask me where the section ends.
    If more than one of these headings exists, tell me and ask which one to update.
    If the file has none of them, show me the snippet and ask, then append it at the end after one blank line
    (create the file if it is missing).

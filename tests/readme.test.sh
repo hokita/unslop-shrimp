@@ -22,7 +22,7 @@ while IFS= read -r sentence; do
 done <<SENTENCES
 $MARKER
 ends with the first line after
-the last line of the paragraph under its "## UI" heading
+the last non-blank line of the paragraph under its "## UI" heading
 copy it to CLAUDE.md in this run's backup folder
 the three lines that follow the section
 If more than one of these headings exists
