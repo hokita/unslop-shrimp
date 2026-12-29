@@ -103,9 +103,10 @@ After editing a skill or `claude-md-snippet.md`, regenerate `manifest.json` and 
 sh scripts/build.sh
 sh tests/build.test.sh
 sh tests/link.test.sh
+sh tests/check-built.test.sh
 ```
 
-Commit the regenerated files with the change. CI fails if `manifest.json` or `INSTALL.md` doesn't match the sources.
+Commit the regenerated files with the change. CI fails if `manifest.json` or `INSTALL.md` doesn't match the sources or isn't committed.
 
 ## Source and licence
 
