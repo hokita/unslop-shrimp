@@ -12,7 +12,7 @@
     { "source": "skills/unslop-ui/SKILL.md",
       "install": "~/.claude/skills/unslop-ui/SKILL.md",
       "mode": "file",
-      "sha256": "dc4b46e1db0aa297a4940b0f48259ce60e5c5b181a758ede4e7484976d151f59" },
+      "sha256": "bc24365e7741a06c31ace78c5b039b417d72ffc546fd631b84363ff0c172147e" },
     { "source": "claude-md-snippet.md",
       "install": "~/.claude/CLAUDE.md",
       "mode": "section",
