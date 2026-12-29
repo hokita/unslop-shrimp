@@ -27,7 +27,7 @@ Every pixel and word must help the user act. Decoration that signals "AI made th
 | 12 | Emoji are not icons | 🔥⚙️💸 as nav/buttons | Icons from rule 2's family |
 | 13 | No fake live dots | Pulsing "live" dots without real-time data | Show real status only when it is real |
 | 14 | Avoid uppercase labels | Eyebrow caps, `text-transform: uppercase` labels | Sentence case; hierarchy via size/weight |
-| 15 | Headings say something | "Overview", "Welcome back!", slogans | The fact or task: "3 bookmarks to read" |
+| 15 | Headings say something | "Overview", "Welcome back!", slogans | Top bar: the app name. Page heading: the fact or task, "3 bookmarks to read" |
 | 16 | Buttons name the action | "Submit", "OK", "Continue" | "Save bookmark", "Delete room" |
 | 17 | Fewer font sizes | 6+ sizes on one screen | 3–4 per screen |
 | 18 | Use your space | Narrow column in a wide screen, cramped mobile | Fill the container; check narrow widths |
