@@ -118,8 +118,9 @@ as step 5 of the install prompt defines it: from its heading (`# Skill rules (ho
 `# Skill rules (hokita/skills)` or `# Skill rules (hokita/claude-skills)`) to the line
 `<!-- end: Skill rules (hokita/unslop-shrimp) -->`. If that end line is missing (installs from before 2026-12-29, under
 any of the three headings), the section ends with the last non-blank line of the paragraph under its `## UI` heading.
-Restore any overwritten file from the newest
-`~/.claude/skills-backup-<date>-<time>/`, where it keeps its path under `~/.claude`.
+To restore an overwritten file, use the newest backup folder that holds the file:
+`~/.claude/skills-backup-YYYYMMDD-HHMMSS/`, or `~/.claude/skills-backup-YYYYMMDD/` for installs from before
+2026-12-29. Each folder holds only the files its run replaced, at their paths under `~/.claude`.
 
 ## Maintaining
 

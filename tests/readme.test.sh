@@ -57,5 +57,8 @@ UNINSTALL="$WORK/uninstall.txt"
 awk '/^## Uninstall/ { inside = 1; next } inside && /^## / { exit } inside { print }' "$REPO/README.md" > "$UNINSTALL"
 grep -qF "If that end line is missing" "$UNINSTALL" || fail "uninstall lacks the range for a section without the end line"
 grep -qF "as step 5 of the install prompt defines it" "$UNINSTALL" || fail "uninstall does not point to step 5's section range"
+grep -qF "skills-backup-YYYYMMDD-HHMMSS/" "$UNINSTALL" || fail "uninstall does not name the current backup folders"
+grep -qF "skills-backup-YYYYMMDD/" "$UNINSTALL" || fail "uninstall does not name the backup folders from before 2026-12-29"
+grep -qF "that holds the file" "$UNINSTALL" || fail "uninstall does not say a backup folder holds only the files its run replaced"
 
 echo "PASS readme.test.sh"
