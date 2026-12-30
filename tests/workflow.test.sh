@@ -12,6 +12,9 @@ job_block() {
     inside { print }' "$REPO/.github/workflows/check.yml"
 }
 
+TRIGGERS="$(awk '$0 == "on:" { inside = 1; next } inside && /^[^ ]/ { exit } inside { print }' "$REPO/.github/workflows/check.yml")"
+[ "$TRIGGERS" = "$(printf '  push:\n    branches: [main]')" ] || fail "check.yml must run only on push to main"
+
 PURGE_JOB="$(job_block purge-cdn)"
 [ -n "$PURGE_JOB" ] || fail "check.yml has no purge-cdn job"
 echo "$PURGE_JOB" | grep -qx '    timeout-minutes: 15' || fail "purge-cdn job has no timeout-minutes: 15"
